@@ -1,0 +1,31 @@
+Read the intent.md below and write a requirements spec for it as spec.md.
+
+1. List the functional requirements as numbered statements (REQ-1, REQ-2, ...). Each one must be testable.
+2. Write 3 user stories in the Connextra form (As a ..., So that ..., I want ...), each with acceptance criteria.
+3. For the first story, write Gherkin scenarios: one happy path and at least one sad path.
+4. List every assumption you made that is not in the intent, and every area of concern.
+
+Do not write code. Keep to what the intent asks for.
+
+--- intent.md ---
+
+# Intent: Find movies for my child more quickly
+Author: Natthaphat Sikhodchakai and Nutdanai Saisakul, for the customer proxy (a parent of an 8-year-old). Status: draft.
+
+## Problem
+A parent has to open movies one by one to check each movie's rating.
+
+## Proposed outcome
+A parent can choose a rating to filter the movie list. They also want to see newer movies first.
+
+## Affected users and systems
+Parents first, then every moviegoer. The movie catalog of Rotten Potatoes (Movie, Rating and
+MovieCatalog from L2). There is no web page yet: the behaviour is checked through the domain classes.
+
+## Constraints
+The app should not require a login, use age profiles, recommend movies, or collect personal information.
+Plain Java this week, no database.
+
+## Open questions
+What should the user see if no movies match the selected rating?
+Can the user select more than one rating at the same time?
