@@ -14,17 +14,29 @@ class StringCalculatorTest {
   }
 
   @Test
-  void oneNumberIsItself() { assertThat(StringCalculator.add("1")).isEqualTo(1);}
+  void oneNumberIsItself() {
+    assertThat(StringCalculator.add("1")).isEqualTo(1);
+  }
 
   @Test
-  void twoNumbersAreSummed() {assertThat(StringCalculator.add("1,2")).isEqualTo(3);}
+  void twoNumbersAreSummed() {
+    assertThat(StringCalculator.add("1,2")).isEqualTo(3);
+  }
 
   @Test
-  void manyNumbersAreSummed() {assertThat(StringCalculator.add("1,2,3,4")).isEqualTo(10);}
+  void manyNumbersAreSummed() {
+    assertThat(StringCalculator.add("1,2,3,4")).isEqualTo(10);
+  }
 
   @Test
-  void newlineSeparatesNumbersToo() {assertThat(StringCalculator.add("1\n2,3")).isEqualTo(6);}
+  void newlineSeparatesNumbersToo() {
+    assertThat(StringCalculator.add("1\n2,3")).isEqualTo(6);
+  }
 
-  // TODO 5.6 negativesAreRejectedWithTheList: "1,-2,-3" throws IllegalArgumentException
-  //     with the message "negatives not allowed: -2, -3"
+  @Test
+  void negativesAreRejectedWithTheList() {
+    assertThatThrownBy(() -> StringCalculator.add("1,-2,-3"))
+            .isInstanceOf(IllegalArgumentException.class)
+            .hasMessage("negatives not allowed: -2, -3");
+  }
 }
