@@ -16,7 +16,8 @@ class StringCalculatorTest {
   @Test
   void oneNumberIsItself() { assertThat(StringCalculator.add("1")).isEqualTo(1);}
 
-  // TODO 5.3 twoNumbersAreSummed: "1,2" gives 3
+  @Test
+  void twoNumbersAreSummed() {assertThat(StringCalculator.add("1,2")).isEqualTo(3);}
 
   // TODO 5.4 manyNumbersAreSummed: "1,2,3,4" gives 10
 
