@@ -17,58 +17,81 @@ import java.util.TreeSet;
  */
 public final class MovieCatalog {
 
-    private final List<Movie> movies;
+  private final List<Movie> movies;
 
-    /**
-     * Keeps an immutable copy, so later changes to the caller's list do not leak in.
-     *
-     * @param movies the movies to show
-     * @throws NullPointerException if movies is null or contains null
-     * @throws IllegalArgumentException if two movies share a title, ignoring case
-     */
-    public MovieCatalog(List<Movie> movies) {
-        this.movies = List.copyOf(movies);
-        checkRep();
+  /**
+   * Keeps an immutable copy, so later changes to the caller's list do not leak in.
+   *
+   * @param movies the movies to show
+   * @throws NullPointerException if movies is null or contains null
+   * @throws IllegalArgumentException if two movies share a title, ignoring case
+   */
+  public MovieCatalog(List<Movie> movies) {
+    this.movies = List.copyOf(movies);
+    checkRep();
+  }
+
+  /**
+   * Asserts the rep invariant at the end of construction. It compares titles in the same way as
+   * {@link #findByTitle(String)}.
+   */
+  private void checkRep() {
+    Set<String> seen = new TreeSet<>(String.CASE_INSENSITIVE_ORDER);
+    for (Movie movie : movies) {
+      if (!seen.add(movie.title())) {
+        throw new IllegalArgumentException("duplicate title: " + movie.title());
+      }
     }
+  }
 
-    /**
-     * Asserts the rep invariant; called at the end of every constructor. It compares titles as
-     * {@link #findByTitle(String)} does, character by character and independent of the locale.
-     */
-    private void checkRep() {
-        Set<String> seen = new TreeSet<>(String.CASE_INSENSITIVE_ORDER);
-        for (Movie movie : movies) {
-            if (!seen.add(movie.title())) {
-                throw new IllegalArgumentException("duplicate title: " + movie.title());
-            }
-        }
-    }
+  /**
+   * Returns movies with the given rating, sorted by title.
+   *
+   * @param rating the rating to match
+   * @return the matching movies in title order
+   */
+  public List<Movie> byRating(Rating rating) {
+    return movies.stream()
+        .filter(movie -> movie.rating() == rating)
+        .sorted()
+        .toList();
+  }
 
+  /**
+   * Returns the movie titles in alphabetical order, ignoring case.
+   *
+   * @return the sorted titles
+   */
+  public List<String> titlesSorted() {
+    return movies.stream()
+        .sorted()
+        .map(Movie::title)
+        .toList();
+  }
 
-    public List<Movie> byRating(Rating rating) {
-        return movies.stream()
-                .filter(movie -> movie.rating() == rating)
-                .sorted()
-                .toList();
-    }
+  /**
+   * Returns up to the given number of movies, with the newest releases first.
+   *
+   * @param limit the maximum number of movies to return
+   * @return the movies in descending release-date order
+   * @throws IllegalArgumentException if the limit is negative
+   */
+  public List<Movie> newestFirst(int limit) {
+    return movies.stream()
+        .sorted(Comparator.comparing(Movie::releaseDate).reversed())
+        .limit(limit)
+        .toList();
+  }
 
-    public List<String> titlesSorted() {
-        return movies.stream()
-                .sorted()
-                .map(Movie::title)
-                .toList();
-    }
-
-    public List<Movie> newestFirst(int limit) {
-        return movies.stream()
-                .sorted(Comparator.comparing(Movie::releaseDate).reversed())
-                .limit(limit)
-                .toList();
-    }
-
-    public Optional<Movie> findByTitle(String title) {
-        return movies.stream()
-                .filter(movie -> movie.title().equalsIgnoreCase(title))
-                .findFirst();
-    }
+  /**
+   * Finds a movie by title, ignoring case.
+   *
+   * @param title the title to look up
+   * @return the matching movie, or an empty result if no title matches
+   */
+  public Optional<Movie> findByTitle(String title) {
+    return movies.stream()
+        .filter(movie -> movie.title().equalsIgnoreCase(title))
+        .findFirst();
+  }
 }
