@@ -58,6 +58,7 @@ public class MovieSteps {
     assertThat(shown).doesNotContain(title);
   }
 
+  /** Checks that the shown movie titles match the expected comma-separated order. */
   @Then("I should see the titles {string} in that order")
   public void shouldSeeTheTitlesInThatOrder(String titles) {
     List<String> expected = titles.isBlank()
