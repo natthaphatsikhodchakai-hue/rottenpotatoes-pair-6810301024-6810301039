@@ -72,7 +72,7 @@ class MovieCatalogTest {
         .containsExactly("The Terminator", "When Harry Met Sally");
   }
 
-    @Test
+  @Test
   void findByRatingKeepsCatalogueOrder() {
     List<Movie> result = catalog.findByRating(Rating.PG13);
 
@@ -82,30 +82,23 @@ class MovieCatalogTest {
         .containsExactly("The Help", "Chocolat");
   }
 
-    @Test
+  @Test
   void findByRatingIsEmptyWhenNoMovieHasTheRating() {
-     assertThat(catalog.findByRating(Rating.NC17)).isEmpty();
+    assertThat(catalog.findByRating(Rating.NC17)).isEmpty();
   }
 
   @Test
-  void findByRatingWithNullReturnsAllMovies() {
-    List<Movie> result = catalog.findByRating(null);
-
-    assertThat(result).hasSize(5);
-  }
-    @Test
   void findByRatingResultIsUnmodifiable() {
     List<Movie> result = catalog.findByRating(Rating.R);
     Movie intruder = new Movie("Alien", Rating.R, "", LocalDate.of(1979, 5, 25));
     assertThatThrownBy(() -> result.add(intruder))
-    .isInstanceOf(UnsupportedOperationException.class);
+        .isInstanceOf(UnsupportedOperationException.class);
   }
 
   @Test
   void findByRatingRejectsNull() {
     assertThatThrownBy(() -> catalog.findByRating(null))
-              .isInstanceOf(NullPointerException.class)
-              .hasMessageContaining("rating");
-
+        .isInstanceOf(NullPointerException.class)
+        .hasMessageContaining("rating");
   }
 }
